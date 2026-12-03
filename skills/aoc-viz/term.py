@@ -82,21 +82,29 @@ class Screen:
                         self.bg[y][x] = mix(self.bg[y][x], "base", t)
 
 
-DIGITS = {
-    "0": ["███", "█ █", "█ █", "█ █", "███"], "1": [" █ ", "██ ", " █ ", " █ ", "███"],
-    "2": ["███", "  █", "███", "█  ", "███"], "3": ["███", "  █", " ██", "  █", "███"],
-    "4": ["█ █", "█ █", "███", "  █", "  █"], "5": ["███", "█  ", "███", "  █", "███"],
-    "6": ["███", "█  ", "███", "█ █", "███"], "7": ["███", "  █", " █ ", " █ ", " █ "],
-    "8": ["███", "█ █", "███", "█ █", "███"], "9": ["███", "█ █", "███", "  █", "███"],
-}
+def panel(s, x, y, w, h, fg="surface2", title=None, status=None):
+    """A rounded box with a title set into its top border and a status line in its bottom border."""
+    s.box(x, y, w, h, fg)
+    if title:
+        s.put(x + 2, y, f" {title} ", "text")
+    if status:
+        s.put(x + 2, y + h - 1, f" {status} "[: w - 4], "subtext0")
 
 
-def big_number(screen, x, y, text, fg):
-    for i, d in enumerate(text):
-        for r, line in enumerate(DIGITS[d]):
-            for c, ch in enumerate(line):
-                if ch != " ":
-                    screen.put(x + i * 4 + c, y + r, ch, fg)
+def divider(s, x, y, w, label=None, fg="surface2"):
+    s.put(x, y, "├" + "─" * (w - 2) + "┤", fg)
+    if label:
+        s.put(x + 2, y, f" {label} ", "subtext0")
+
+
+STAR = ["    █    ", "   ███   ", "█████████", "  █████  ", " ██   ██ "]
+
+
+def big_star(s, x, y, fg):
+    for r, line in enumerate(STAR):
+        for c, ch in enumerate(line):
+            if ch != " ":
+                s.put(x + c, y + r, ch, fg)
 
 
 class Cast:

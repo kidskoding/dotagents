@@ -36,13 +36,15 @@ never edit, build, or write anything in it.
    <work>/build/ to run it, never in my solution's folder).
    Then read the solution and the puzzle's example input. Identify the state
    that changes step by step, and tell me in 2-3 lines what you plan to
-   draw, then proceed. Plan one video in three beats:
-   (a) the example input, slow, with each step's arithmetic in the
-       status line;
-   (b) the real input for part 1, faster;
-   (c) part 2, fastest, ending on the full view.
-   Same layout and same player for all three beats; only the data and
-   speed change. If part 2 can't share part 1's picture, don't make a
+   draw, then proceed. Plan one video in two beats on the real input,
+   no example beat (the example only helps you understand the puzzle):
+   (a) part 1: open on one line of the goal, then start slow enough
+       to read each step, and speed up smoothly;
+   (b) part 2: faster, since the viewer already knows the picture,
+       ending on the full view.
+   Same layout and same player for both beats; only the data and
+   speed change. Aim for 25-30 s in total, like the top r/adventofcode
+   posts. If part 2 can't share part 1's picture, don't make a
    second visualization: stop, tell me, and propose one layout that
    works for both. The goal is something satisfying to watch on its
    own, not a diagram that explains the code.
@@ -60,7 +62,7 @@ never edit, build, or write anything in it.
    numbers.
 2. Copy the day's solution files into <work>/src/ fresh on every run
    (overwrite any older copy) and add a --viz driver there that dumps
-   every step's state to <work>/<name>.states.json: all three beats in
+   every step's state to <work>/<name>.states.json: both beats in
    order, as one timeline. Instrument only the copy; the copy's diff
    against my original is recording lines plus a swappable input path,
    nothing else. Never touch the solution folder. Build into
@@ -77,20 +79,32 @@ never edit, build, or write anything in it.
    single library call), stop and offer two options: animate the
    formula's terms being computed, or animate a naive simulation
    clearly labeled "what the formula skips". I pick.
-3. Write <work>/scene.py: a terminal scene that reads the timeline,
+3. Design before drawing: load the tui-designer skill and use it for
+   the frame, hierarchy, spacing, palette and terminal voice. Skip its
+   CRT extras (scanlines, glow, flicker, curvature): they fight
+   readability and the Style notes. Then write <work>/scene.py: a
+   terminal scene that reads the timeline,
    draws each frame on term.py's Screen (in this skill's folder) and
    writes <work>/<name>.cast through term.py's Cast at a fixed 30 fps.
    Every frame is a monospace character grid, so the video is a real
    terminal recording. Follow the Style notes, plus:
-   - one picture fills the frame; no side charts or panels. Title line
-     (it labels each beat) and a one-line status line only, both small.
+   - layout: one terminal frame (term.py's panel) with the title set
+     into its top border in UPPERCASE, the beat tabs (PART 1 · PART 2)
+     at the top right, and the status line inside the bottom
+     border as `> what the code just did`. The picture fills the frame;
+     one labelled divider (term.py's divider) may split off a strip
+     where the story's result lands (a loading dock), nothing else.
    - cells sized to read at thumbnail size; if the real input is too
      big for that, aggregate rather than shrink.
    - color shows state on the input's own characters; mechanical
      motion visible without reading: drops, sweeps, fills, spreads.
    - payoff: the result elements flash, everything else dims, and the
-     answer appears large in term.py's block digits. The final frame
-     should work as a standalone screenshot.
+     story finishes (the crates are loaded, the path is lit), and each
+     solved part earns a gold star (term.py's big_star) in the result
+     strip. Never show an answer, the example's included, or anything
+     it can be read off, such as a running product
+     or total. The final frame is the story's end state with both stars
+     and should work as a standalone screenshot.
    - theme: Catppuccin Macchiato (term.py's palette), exact colors:
      background Base #24273a
      idle characters Surface1 #494d64 / Overlay0 #6e738d, frames and
@@ -105,7 +119,23 @@ never edit, build, or write anything in it.
      behind keep a fading trail
    - key events (hit, match, answer found): a short burst of `* + .`
      characters around the cell that fades out
-   - between beats, hold 1 second and fade the grid
+   - between beats, keep it smooth and quick: hold about half a second,
+     then fade only the picture out and the next beat's picture in,
+     about 0.4 s each way with ease-in-out (smoothstep), never linear.
+     The frame, title, status line and result strip (train, stars)
+     never fade, so the cut reads as one steady screen, not a blink.
+   - pacing and readability: each beat opens with its goal in the
+     status line for about 1 s (the puzzle's question in plain words).
+     The first steps of part 1 are slow enough to read (about 0.4 s
+     each), then speed up a little every step until the rest of the
+     input flies. Never change status text faster than about 4 times a
+     second, and while steps are readable, light up the element the
+     status line names so text and picture point at the same place.
+     When steps are faster than that, show a summary instead
+     (`counting crate IDs: 1,240 / 1,999`, `max_element checks all 500
+     stacks`). Fast inner loops (scans, comparisons) take about 1 s as
+     a visual sweep; a pick or key event holds about 1.2 s, the payoff
+     about 0.8 s, and the gap between beats stays near 2.5 s.
 4. Always render 1920x1080 (16:9), and design the picture to fill a
    wide frame. Only use another size if I name one in the arguments.
    Show the whole picture in every frame; no camera moves or zooming.
@@ -128,7 +158,11 @@ never edit, build, or write anything in it.
    3 MB.
 8. Pull the first, middle, and last frames (ffmpeg on the mp4, or
    `agg --select`), check that text is readable and nothing is
-   clipped. Fix and re-render if needed. Thumbnail test: shrink them
+   clipped. Fix and re-render if needed. Design review: critique the
+   frames against the tui-designer checklist (dark tinted background,
+   monospace, box-drawing frames, 1-3 accents, high contrast, terse
+   labels) and for balance and empty space, then fix what fails.
+   Thumbnail test: shrink them
    to 300px wide. If the middle one looks like gray noise, or the
    last one is mostly empty, redesign and re-render before showing me.
 9. Write <work>/notes.md: each beat's timestamps, what's on screen, the
@@ -163,12 +197,14 @@ My running preferences. Apply these on top of the steps above.
   No gradients, glow halos, rounded tiles, drop shadows or floating
   panels; frames and labels use box drawing (─ │ ╭ ╮ ╰ ╯ ┴).
 - Mechanical motion: things move one cell at a time (a crane slides,
-  a box drops, a cursor scans). Start slow so the example reads, then
-  speed up a little every step so the real input flies.
-- Answers live in the scene as plain text: a box-drawing bracket under
-  the result elements and the arithmetic next to it
-  (`╰┴──┴╯ => 57 * 76 * 43 = 186276`), plus small labels like
-  `Found: 71` or `TOTAL`.
+  a box drops, a cursor scans). Start slow so the first steps read,
+  then speed up a little every step so the real input flies.
+- Results live in the scene as the story's ending: mark the result
+  elements in place (color, a box-drawing bracket) and show them
+  arriving where the puzzle sends them, plus a gold star per solved
+  part. No answers, not even the example's.
+- Terminal voice: titles and labels in UPPERCASE (`LOADING DOCK`,
+  `PART 1 COMPLETE`), code and commands as code, no filler words.
 - Find the "aha" of the solution (the trick that makes it work) and
   build the video around making that one moment visible.
 - The data is the hero. Show the whole puzzle at full scale; the
