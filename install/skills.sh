@@ -18,6 +18,7 @@ skills blader/humanizer humanizer
 skills emilkowalski/skills apple-design
 skills lemomo-ai/lemo-opuscar lemo-opuscar
 skills ZeroPointRepo/youtube-skills youtube-full
+skills erkamyaman/rust-anything rust-anything
 
 skills "$REPO" '*'
 for d in "$REPO"/skills/*/; do

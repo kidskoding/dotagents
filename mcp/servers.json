@@ -12,5 +12,6 @@
   "gridcraft": { "command": "gridcraft-cli", "args": ["mcp"] },
   "pdfcraft": { "command": "pdfcraft-cli", "args": ["mcp", "--compact"] },
   "soundcraft": { "command": "soundcraft-cli", "args": ["mcp"] },
-  "wordcraft": { "command": "wordcraft-cli", "args": ["mcp"] }
+  "wordcraft": { "command": "wordcraft-cli", "args": ["mcp"] },
+  "rust-anything": { "command": "rust-anything", "args": ["mcp"] }
 }

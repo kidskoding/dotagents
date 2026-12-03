@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/install"
 steps=("$@")
-[ $# -gt 0 ] || steps=(claude plugins skills spartan mcp chatoverflow)
+[ $# -gt 0 ] || steps=(claude plugins skills spartan tools mcp)
 
 for step in "${steps[@]}"; do
   echo "==> $step"
