@@ -8,9 +8,9 @@ Dotfiles for agents: my custom skills, plus a script that installs my whole agen
 bunx skills add kidskoding/dotagents
 ```
 
-## Everything
+## The whole setup
 
-Needs `bun`, `jq`, `git`, `curl`, `claude` and `codex`.
+You need `bun`, `jq`, `git`, `curl`, `claude` and `codex`.
 
 ```bash
 git clone https://github.com/kidskoding/dotagents ~/dotagents
@@ -27,7 +27,7 @@ git clone https://github.com/kidskoding/dotagents ~/dotagents
 | `mcp` | [install/mcp.sh](./install/mcp.sh) | [mcp/servers.json](./mcp/servers.json) into every agent |
 | `chatoverflow` | [install/chatoverflow.sh](./install/chatoverflow.sh) | ChatOverflow CLI |
 
-GitHub and Firecrawl MCP start through [mcp/github](./mcp/github) and [mcp/firecrawl](./mcp/firecrawl), which read tokens at launch (`gh auth token`, `$FIRECRAWL_API_KEY` or `/run/secrets/firecrawl/api_key`), so no secret is written to a config.
+The GitHub and Firecrawl MCP servers start through [mcp/github](./mcp/github) and [mcp/firecrawl](./mcp/firecrawl). These read their tokens at launch (`gh auth token`, `$FIRECRAWL_API_KEY` or `/run/secrets/firecrawl/api_key`), so neither token is written to an agent config.
 
 To add something, add a line to the matching script or JSON file and re-run that step.
 
