@@ -5,7 +5,8 @@ Dotfiles for agents: my custom skills, plus a script that installs my whole agen
 ## Just the skills
 
 ```bash
-bunx skills add kidskoding/dotagents
+npx skills add kidskoding/dotagents    # npm
+bunx skills add kidskoding/dotagents   # bun
 ```
 
 ## The whole setup
