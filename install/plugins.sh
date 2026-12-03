@@ -16,7 +16,6 @@ plugin Egonex-AI/Understand-Anything understand-anything@understand-anything htt
 plugin mvanhorn/last30days-skill last30days@last30days-skill mvanhorn/last30days-skill
 plugin kharmanskyi/open-steps open-steps@open-steps kharmanskyi/open-steps
 plugin bokuhe/claude-duet duet@duet-marketplace
-plugin hlaclau/claude-code catppuccin@catppuccin
 plugin vercel/vercel-plugin vercel-plugin@vercel vercel/vercel-plugin
 plugin databricks/databricks-agent-skills databricks@databricks-agent-skills https://github.com/databricks/databricks-agent-skills/tree/main/plugins/databricks/claude
 plugin cloudflare/skills cloudflare@cloudflare cloudflare/skills
