@@ -32,7 +32,7 @@ git clone https://github.com/kidskoding/dotagents ~/dotagents
 
 The GitHub and Firecrawl MCP servers start through [mcp/github](./mcp/github) and [mcp/firecrawl](./mcp/firecrawl). These read their tokens at launch (`gh auth token`, `$FIRECRAWL_API_KEY` or `/run/secrets/firecrawl/api_key`), so neither token is written to an agent config.
 
-To add something, add a line to the matching script or JSON file and re-run that step.
+To add a skill, run `./add-skill owner/repo skill-name` (or `'*'` for every skill in the repo). It installs the skill now and records it in [install/skills.sh](./install/skills.sh), so `./setup.sh` installs it again on a new machine. For anything else, add a line to the matching script or JSON file and re-run that step.
 
 To update everything, pull and run it again: `cd ~/dotagents && git pull && ./setup.sh`. Spartan is pinned, so change its version in [install/spartan.sh](./install/spartan.sh) to move to a new release.
 

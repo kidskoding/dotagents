@@ -11,5 +11,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: shellcheck -S warning setup.sh install/*.sh mcp/github mcp/firecrawl claude/statusline.sh skills/*/scripts/*.sh
+      - run: shellcheck -S warning setup.sh add-skill install/*.sh mcp/github mcp/firecrawl claude/statusline.sh skills/*/scripts/*.sh
       - run: jq empty claude/settings.json mcp/servers.json

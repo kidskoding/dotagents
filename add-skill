@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Usage: ./add-skill owner/repo skill-name...   ('*' for every skill in the repo)
+set -euo pipefail
+source "$(dirname "$0")/install/lib.sh"
+
+[ $# -ge 2 ] || { sed -n 2p "$0"; exit 1; }
+bunx skills add "$1" -g -y -a "${AGENTS[@]}" -s "${@:2}"
+
+line="skills $*"
+line=${line// \*/ \'*\'}
+grep -qxF "$line" "$REPO/install/skills.sh" || sed -i "/^skills \"\$REPO\" '\*'\$/i $line" "$REPO/install/skills.sh"
