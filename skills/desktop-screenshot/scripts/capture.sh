@@ -79,10 +79,10 @@ have_niri() { [[ -n "${NIRI_SOCKET:-}" ]] && command -v niri >/dev/null 2>&1; }
 # niri's own screenshot, pointer hidden. Usage: niri_shot screen|window OUT
 # niri writes the file asynchronously, so wait for it.
 niri_shot() {
-  local kind="$1" out="$2" i
+  local kind="$1" out="$2"
   rm -f "$out"
   niri msg action "screenshot-$kind" --show-pointer false --path "$out" >/dev/null || return 1
-  for i in $(seq 1 50); do
+  for _ in $(seq 1 50); do
     [[ -s "$out" ]] && return 0
     sleep 0.1
   done

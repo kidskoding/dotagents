@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+FIRECRAWL_API_KEY="${FIRECRAWL_API_KEY:-$(cat "${FIRECRAWL_API_KEY_FILE:-/run/secrets/firecrawl/api_key}")}" exec bunx firecrawl-mcp
