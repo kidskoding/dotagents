@@ -54,7 +54,7 @@
   },
   "skipWorkflowUsageWarning": true,
   "tui": "fullscreen",
-  "theme": "custom:catppuccin-macchiato",
+  "theme": "custom:catppuccin:macchiato",
   "hooks": {
     "Stop": [
       {

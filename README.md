@@ -13,7 +13,7 @@ bunx skills add kidskoding/dotagents
 
 ## The whole setup
 
-You need `bun`, `jq`, `git`, `curl`, `claude` and `codex`.
+You need `bun`, `jq`, `git`, `claude` and `codex`.
 
 ```bash
 git clone https://github.com/kidskoding/dotagents ~/dotagents
@@ -23,12 +23,12 @@ git clone https://github.com/kidskoding/dotagents ~/dotagents
 
 | Step | Script | Installs |
 |------|--------|----------|
-| `claude` | [install/claude.sh](./install/claude.sh) | [claude/settings.json](./claude/settings.json), statusline, [catppuccin macchiato](https://github.com/vishwajitsarnobat/catppuccin-claude-code) theme, [claude/rules](./claude/rules) |
-| `plugins` | [install/plugins.sh](./install/plugins.sh) | Claude Code plugins; other agents get their skills |
+| `claude` | [install/claude.sh](./install/claude.sh) | [claude/settings.json](./claude/settings.json), statusline, [claude/rules](./claude/rules) |
+| `plugins` | [install/plugins.sh](./install/plugins.sh) | Claude Code plugins, including the [Catppuccin theme](https://github.com/hlaclau/claude-code) (macchiato); other agents get their skills |
 | `skills` | [install/skills.sh](./install/skills.sh) | Third-party skills and this repo's [skills](./skills), for every agent |
 | `spartan` | [install/spartan.sh](./install/spartan.sh) | [Spartan AI toolkit](https://github.com/c0x12c/ai-toolkit) |
+| `tools` | [install/tools.sh](./install/tools.sh) | ChatOverflow and [rust-anything](https://github.com/erkamyaman/rust-anything) CLIs |
 | `mcp` | [install/mcp.sh](./install/mcp.sh) | [mcp/servers.json](./mcp/servers.json) into every agent |
-| `chatoverflow` | [install/chatoverflow.sh](./install/chatoverflow.sh) | ChatOverflow CLI |
 
 The GitHub and Firecrawl MCP servers start through [mcp/github](./mcp/github) and [mcp/firecrawl](./mcp/firecrawl). These read their tokens at launch (`gh auth token`, `$FIRECRAWL_API_KEY` or `/run/secrets/firecrawl/api_key`), so neither token is written to an agent config.
 
