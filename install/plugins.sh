@@ -4,6 +4,7 @@ source "$(dirname "$0")/lib.sh"
 plugin() {
   claude plugin marketplace add "$1" >/dev/null 2>&1 || true
   claude plugin install "$2"
+  claude plugin update "$2" >/dev/null
   [ -z "${3:-}" ] || bunx skills add "$3" -g -y -a "${OTHERS[@]}" -s '*'
 }
 

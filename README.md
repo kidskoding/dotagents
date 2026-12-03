@@ -34,6 +34,8 @@ The GitHub and Firecrawl MCP servers start through [mcp/github](./mcp/github) an
 
 To add something, add a line to the matching script or JSON file and re-run that step.
 
+To update everything, pull and run it again: `cd ~/dotagents && git pull && ./setup.sh`. Spartan is pinned, so change its version in [install/spartan.sh](./install/spartan.sh) to move to a new release.
+
 ## Custom skills
 
 | Skill | What it does |
