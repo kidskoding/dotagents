@@ -42,7 +42,7 @@ never edit, build, or write anything in it.
        to read each step, and speed up smoothly;
    (b) part 2: faster, since the viewer already knows the picture,
        ending on the full view.
-   Same layout and same player for both beats; only the data and
+   Same layout and same scene.py for both beats; only the data and
    speed change. Aim for 25-30 s in total, like the top r/adventofcode
    posts. If part 2 can't share part 1's picture, don't make a
    second visualization: stop, tell me, and propose one layout that
@@ -57,9 +57,9 @@ never edit, build, or write anything in it.
    Before drawing, decide (a) the ONE picture that fills the frame,
    (b) what visibly moves, (c) the payoff moment and what the final
    frame looks like. State all three in the plan. If the solution's
-   state is just numbers or counts, map it to a spatial picture
-   (heatmap, skyline, ring, field of cells) instead of showing the
-   numbers.
+   state is just numbers or counts, turn the counts into the puzzle's
+   story objects drawn in characters (stacks of crates, piles, a
+   skyline) and keep the input's own characters visible as labels.
 2. Copy the day's solution files into <work>/src/ fresh on every run
    (overwrite any older copy) and add a --viz driver there that dumps
    every step's state to <work>/<name>.states.json: both beats in
@@ -88,9 +88,10 @@ never edit, build, or write anything in it.
    writes <work>/<name>.cast through term.py's Cast at a fixed 30 fps.
    Every frame is a monospace character grid, so the video is a real
    terminal recording. Follow the Style notes, plus:
-   - layout: one terminal frame (term.py's panel) with the title set
-     into its top border in UPPERCASE, the beat tabs (PART 1 · PART 2)
-     at the top right, and the status line inside the bottom
+   - layout: one terminal frame (term.py's panel) with no title drawn
+     in it (the puzzle title goes only in the video's title tag), the
+     beat tabs (PART 1 · PART 2) at the top right, and the status line
+     inside the bottom
      border as `> what the code just did`. The picture fills the frame;
      one labelled divider (term.py's divider) may split off a strip
      where the story's result lands (a loading dock), nothing else.
@@ -111,14 +112,16 @@ never edit, build, or write anything in it.
      box drawing Surface0 #363a4f / Surface2 #5b6078
      text Text #cad3f5, secondary labels Subtext0 #a5adcb
      active cells Mauve #c6a0f6
-     trails / visited Blue #8aadf4 fading to Surface1
+     visited Blue #8aadf4
      results / answer found Green #a6da95
-     key events / bursts Peach #f5a97f, Yellow #eed49f
+     key events Peach #f5a97f, gold stars Yellow #eed49f
      the single key character this step Red #ed8796
-   - colors fade over a few frames so steps read smooth; cells left
-     behind keep a fading trail
-   - key events (hit, match, answer found): a short burst of `* + .`
-     characters around the cell that fades out
+   - it's a terminal: mark events by changing a cell's color in place
+     and keeping it, the way the top r/adventofcode terminal posts do.
+     No particle bursts, sparks or lingering trails around the action.
+     A cell may ease into its new color over a few frames, and
+     transient highlights (a scan's cursor) clear the moment the
+     decisive event happens, so only the result stays lit.
    - between beats, keep it smooth and quick: hold about half a second,
      then fade only the picture out and the next beat's picture in,
      about 0.4 s each way with ease-in-out (smoothstep), never linear.
@@ -210,9 +213,10 @@ My running preferences. Apply these on top of the steps above.
 - The data is the hero. Show the whole puzzle at full scale; the
   structure of the input should read as the picture.
 - Dark and quiet at the start, bright and dense by the end.
-- Effects serve the algorithm. Glow, bursts and view moves only where
-  they show something; effects should show what the algorithm did, but
-  be bold about it.
+- Effects serve the algorithm: color changes on the data itself, and
+  the story's objects moving (crates loading, a train filling). Show
+  what the algorithm did, boldly, but never with decoration around it
+  like sparks, glow or trails.
 - No rapid full-screen flashing.
 - aoc-viz is videos only: each day folder holds just <name>.mp4 and
   <name>.gif, plus README.md, CLAUDE.md and .gitignore at the top.
