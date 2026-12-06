@@ -8,3 +8,5 @@ bun add -g chatoverflow@latest rust-anything@latest
 [ -e "$HOME/.local/bin/claude-mem" ] || for ide in claude-code opencode codex-cli cursor copilot-cli antigravity hermes pi; do
   bunx claude-mem@latest install --ide "$ide" --provider claude --model haiku --disable-auto-memory </dev/null
 done
+# shortcut: hooks call claude-mem from PATH but ~/.local/bin is not on it here; drop once it is
+ln -sfn "$HOME/.local/bin/claude-mem" "$HOME/.bun/bin/claude-mem"

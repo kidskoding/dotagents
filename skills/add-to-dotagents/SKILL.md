@@ -42,6 +42,7 @@ compatibility: Requires ~/dotagents, bun, jq and git
 - **Interactive installers stall `setup.sh`.** Without flags, an installer prompts or waits for a browser. claude-mem, for example, parks setup as "waiting-for-choice". Pass every choice as a flag and feed `</dev/null`.
 - **`setup.sh` reruns every step.** Guard one-time installers with `[ -e <file it creates> ] || ...`, as `chatoverflow install` and claude-mem do in `install/tools.sh`.
 - **Some flags take one value per call.** `claude-mem install --ide` accepts one agent, so loop over the agents.
+- **`~/.local/bin` is not on PATH; `~/.bun/bin` is.** Hooks that run a launcher an installer put in `~/.local/bin` fail with `Executable not found in $PATH`. Link it into `~/.bun/bin`, as `install/tools.sh` does for claude-mem.
 - **Use `bunx`, never `npx`.**
 - **Plugins that ship skills need the third `plugin` argument.** Without it Codex, OpenCode, Cursor and Antigravity never get those skills.
 - **Secrets never go in the repo.** Read tokens at launch (`gh auth token`, an env var, a sops file), as `mcp/github` and `mcp/firecrawl` do.
