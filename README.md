@@ -27,12 +27,12 @@ git clone https://github.com/kidskoding/dotagents ~/dotagents
 | `plugins` | [install/plugins.sh](./install/plugins.sh) | Claude Code plugins, including the [Catppuccin theme](https://github.com/hlaclau/claude-code) (macchiato); other agents get their skills |
 | `skills` | [install/skills.sh](./install/skills.sh) | Third-party skills and this repo's [skills](./skills), for every agent |
 | `spartan` | [install/spartan.sh](./install/spartan.sh) | [Spartan AI toolkit](https://github.com/c0x12c/ai-toolkit) |
-| `tools` | [install/tools.sh](./install/tools.sh) | ChatOverflow and [rust-anything](https://github.com/erkamyaman/rust-anything) CLIs |
+| `tools` | [install/tools.sh](./install/tools.sh) | ChatOverflow and [rust-anything](https://github.com/erkamyaman/rust-anything) CLIs, [claude-mem](https://github.com/thedotmack/claude-mem) for every agent |
 | `mcp` | [install/mcp.sh](./install/mcp.sh) | [mcp/servers.json](./mcp/servers.json) into every agent |
 
 The GitHub and Firecrawl MCP servers start through [mcp/github](./mcp/github) and [mcp/firecrawl](./mcp/firecrawl). These read their tokens at launch (`gh auth token`, `$FIRECRAWL_API_KEY` or `/run/secrets/firecrawl/api_key`), so neither token is written to an agent config.
 
-To add a skill, run `add-skill owner/repo skill-name`, or `add-skill owner/repo '*'` for every skill in that repo. It installs the skill now and records it in [install/skills.sh](./install/skills.sh), so `./setup.sh` installs it again on a new machine. For anything else, add a line to the matching script or JSON file and re-run that step.
+To add a skill, run `add-skill owner/repo skill-name`, or `add-skill owner/repo '*'` for every skill in that repo. It installs the skill now and records it in [install/skills.sh](./install/skills.sh), so `./setup.sh` installs it again on a new machine. For anything else, add a line to the matching script or JSON file and re-run that step, or ask your agent to use the [add-to-dotagents](./skills/add-to-dotagents/SKILL.md) skill.
 
 To update everything, pull and run it again: `cd ~/dotagents && git pull && ./setup.sh`. Spartan is pinned, so change its version in [install/spartan.sh](./install/spartan.sh) to move to a new release.
 
@@ -56,3 +56,4 @@ To update everything, pull and run it again: `cd ~/dotagents && git pull && ./se
 | [project-journal](./skills/project-journal/SKILL.md) | Architecture notes in an Obsidian vault |
 | [desktop-screenshot](./skills/desktop-screenshot/SKILL.md) | Screenshot the Linux desktop on Wayland |
 | [update-claude-md](./skills/update-claude-md/SKILL.md) | Keep a project's CLAUDE.md accurate |
+| [add-to-dotagents](./skills/add-to-dotagents/SKILL.md) | Record anything installed by hand so `setup.sh` reinstalls it |
