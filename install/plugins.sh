@@ -20,5 +20,6 @@ plugin vercel/vercel-plugin vercel-plugin@vercel vercel/vercel-plugin
 plugin databricks/databricks-agent-skills databricks@databricks-agent-skills https://github.com/databricks/databricks-agent-skills/tree/main/plugins/databricks/claude
 plugin cloudflare/skills cloudflare@cloudflare cloudflare/skills
 plugin aws/agent-toolkit-for-aws aws-core@agent-toolkit-for-aws https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-core
+plugin ayghri/i-have-adhd i-have-adhd@i-have-adhd https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd
 
 ln -sfn "$CLAUDE/plugins/marketplaces/open-steps/docs/routing-block.md" "$CLAUDE/rules/dotagents/90-open-steps.md"
