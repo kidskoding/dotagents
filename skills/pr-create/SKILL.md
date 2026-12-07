@@ -71,18 +71,34 @@ Draft a concise title and a body shaped to the change:
 ## Implementation
 - Important behavior, architecture, and data flow
 
+## Screenshots
+- Before and after of every visible UI change
+
 ## Testing
-- `exact command` — exact result
+- `exact command`: exact result
+- Not run: anything skipped, and why
 
 ## Review notes
-- Recommended review order, known limitations, and follow-ups
+- Review order, risk if merged and how to undo it, known gaps, follow-ups
 
-## Stack
-- Base PR/branch and dependent PRs (stacked branches only)
+## Related
+- Stacked on top of #<base PR> (or `main`)
+- Precedes #<dependent PRs>
+- Closes #<issue>, or how it relates to an earlier PR (#<n>)
 ```
+
+Leave out Screenshots when nothing visible changes. Testing and Related are
+never omitted. Every reference in Related is its own list item: GitHub shows a
+reference's title and state only inside a list, so a bare `#12` in a paragraph
+stays plain. Stack position goes in Related, never as a tree at the top.
 
 If a repository template exists, preserve every required section. Every claim
 must come from the issue, commits, diff, or verification output.
+
+Then invoke the `humanizer` skill with the Skill tool on every body, so the user
+approves the final text. Writing with its rules in mind does not count. Keep the
+headings, required template sections, commands with their results, and every
+claim unchanged.
 
 ## Mandatory approval gate
 
@@ -137,6 +153,10 @@ gh pr view "<number>" \
   --json number,url,isDraft,baseRefName,headRefName,title,body
 ```
 
+Label each PR with `enhancement` for new or changed behavior, `bug` for a fix,
+or both; add no other labels. Add no `@mentions` and no reviewers: the user
+tags people when the PR leaves draft.
+
 The result must be draft, use the approved base/head/title/body, and contain no
 reviewer request. Requests to mark an existing or new PR ready are outside this
 skill: leave it draft and tell the user to review it first. On push or API
@@ -148,6 +168,7 @@ safest exact retry.
 - Creating or editing a PR before showing the complete preview
 - Guessing the base or a `gh stack` subcommand
 - Using a commit message as the whole PR body
+- Showing a body that skipped the humanizer pass
 - Hiding failed or unrun checks
 - Running `git clean`, force-pushing, requesting reviewers, or marking ready
 

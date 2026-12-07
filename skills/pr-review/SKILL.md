@@ -116,6 +116,10 @@ For each changed file, assess:
 - [ ] REQUEST CHANGES — Must address issues before merge
 ```
 
+### Humanizer Pass (required)
+
+Before presenting the summary in Phase 4, invoke the `humanizer` skill with the Skill tool on the review body. Writing with its rules in mind does not count. Keep the headings, severity levels, `file:line` references, code, and every finding unchanged; only the sentences change.
+
 ---
 
 ## Phase 4: Human Approval Gate (MANDATORY)
@@ -144,7 +148,7 @@ Shall I:
 ### Step 4.2: Wait for Explicit Approval
 
 - Do **NOT** post to GitHub until the user explicitly picks option 1 or 2
-- If option 2, apply edits and re-present the summary
+- If option 2, apply edits, run the humanizer pass on the changed text, and re-present the summary
 - If option 3, stop here — no GitHub interaction
 
 ### Step 4.3: Post to GitHub (only after approval)
@@ -165,6 +169,7 @@ EOF
 - Read `CLAUDE.md` and project config for conventions
 - Lead with positives before listing issues
 - Classify every issue by severity with `file:line` references
+- Run the humanizer pass on the review body before the approval gate
 - Present the approval summary and wait for explicit confirmation before posting
 
 **NEVER:**

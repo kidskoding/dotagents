@@ -46,7 +46,9 @@ mkdir -p docs/issue-comments
 grep -qxF 'docs/issue-comments/' .git/info/exclude || echo 'docs/issue-comments/' >> .git/info/exclude
 ```
 
-Revisions from review go into the same file — edit it, don't fork a second copy.
+After writing the file and before showing it, invoke the `humanizer` skill with the Skill tool on it. Writing with its rules in mind does not count. Keep the three section headings, the repro steps and snippet, every file and function name, and the disclosure line unchanged.
+
+Revisions from review go into the same file — edit it, don't fork a second copy — and the changed text gets the humanizer pass again.
 
 ## AI disclosure
 
@@ -66,3 +68,4 @@ See lore issue #32 (JWK `file://` support) — drafted with this structure: prob
 - Vague repro ("sometimes this fails") instead of concrete steps or a snippet.
 - Proposing a fix without naming the actual file/function that changes.
 - Forgetting the AI disclosure line when Claude drafted the comment.
+- Showing a draft that skipped the humanizer pass.

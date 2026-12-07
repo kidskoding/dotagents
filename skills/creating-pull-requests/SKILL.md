@@ -89,6 +89,8 @@ When the repo allows agent-written text: fill every section of the PR template f
 
 Test-plan section content comes only from the `GATES RUN` and `TESTS ADDED` slots. Nothing else.
 
+Then invoke the `humanizer` skill with the Skill tool on the body. Writing with its rules in mind does not count. Keep the template headings, the test plan's commands and exit codes, issue links, and code unchanged. The title follows house grammar and skips this pass.
+
 Open as draft unless the user says otherwise:
 
 ```bash

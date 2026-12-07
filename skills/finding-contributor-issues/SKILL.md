@@ -105,6 +105,7 @@ The draft is raw material for the user. They rewrite it in their own words and p
 
 - Write it only in the output above. Never call `gh issue comment`, the GitHub MCP comment tools, or any other tool that sends it.
 - Short and specific. Use only facts from Steps 3 and 4: the maintainer quote, the file, the PR history.
+- Before showing the output, invoke the `humanizer` skill with the Skill tool on the draft comment. Writing with its rules in mind does not count. Keep the maintainer quote, file paths, and PR numbers unchanged.
 - If the AI policy requires disclosure, say so in the note. Do not add the disclosure text yourself; the user decides the wording.
 
 ## Gotchas
