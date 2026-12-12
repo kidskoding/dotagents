@@ -100,7 +100,7 @@ Use `.git/info/exclude` (local-only ignore list), **never** the shared `.gitigno
 
 If the vault path or the `vault` symlink would ever show up in `git status`, stop and fix the exclude before writing anything.
 
-**REQUIRED SUB-SKILLS:** Load `obsidian-markdown` before writing notes (wikilinks, callouts, properties, mermaid). Load `obsidian-bases` before creating or editing the vault's `<Project>.base` file.
+**REQUIRED SUB-SKILLS:** Load `obsidian-markdown` before writing notes (wikilinks, callouts, properties, mermaid). Load `obsidian-bases` before creating or editing the vault's `<Project>.base` file. Run `humanizer` on every note you write or edit before saving it, so the notes read plainly and are easy to digest.
 
 **Reading the vault:** if the `obsidian-cli` skill is installed and Obsidian is running, load it and read through it instead of opening files one by one: `search` to find a term, `read` for one note, `backlinks` and `links` to follow how notes connect. Target the Obsidian vault that contains the project folder with `vault=<name>`. If the project folder sits inside a larger vault, scope searches to it with `path=<project folder>`; for `read`, `links`, and `backlinks`, name the note with `file=<note name>` (resolved like a wikilink, which works because note names are unique). Treat empty output from a query that should match as a failure. Walk the notes' `learn-first`, `uses`, and `used-by` frontmatter to find related terms and the learning order before opening whole notes. If `obsidian-cli` isn't installed, Obsidian isn't running, or a command fails, fall back to plain file reads and searches.
 
@@ -111,7 +111,8 @@ If the vault path or the `vault` symlink would ever show up in `git status`, sto
 3. **Update `Home.md`** so the problem statement, the list of parts, every diagram, the core-focus section, and the terms index match the app as it works now. If the vault is new, write it from the whole repo, not just this change.
 4. **Create, update, or correct term notes.** List every term the change adds or affects, and give each new one a tier (see Choosing what gets a note); an index-only term gets a line in the terms index and no note. For each term that gets a note, search the vault by file name **and** by `aliases` before creating anything (see Reading the vault; without `obsidian-cli`: `find ~/vaults/<project> -name '*.md'`, `grep -ril '<term>' ~/vaults/<project>`). If the note exists, work the new understanding into the place it fits. If something in a note is no longer true, rewrite or delete that part; don't append "update: ..." paragraphs. If a part of the app was removed, delete or rewrite its note and fix every link to it.
 5. **Update `Skills.md`** when the change taught the user a new transferable skill or design principle, or gave new evidence for one (a design decision, a tradeoff, a problem solved). Add or extend its section and link the term notes that prove it. Skip it for changes that add nothing new.
-6. **Tell the user** in one or two sentences what changed in their understanding of the app, and which notes you created or updated.
+6. **Humanize every note you touched.** Run the `humanizer` skill on each note you created or edited, then save. Keep every fact, number, path, and link, and leave code blocks, frontmatter, and wikilinks unchanged.
+7. **Tell the user** in one or two sentences what changed in their understanding of the app, and which notes you created or updated.
 
 ## Old-Style Vaults
 
@@ -315,6 +316,7 @@ Use lots of mermaid diagrams, and **always follow each diagram with text that wa
 - **Why before how.** Answer "what problem does this solve?" before "how does it work?"
 - **No analogies or metaphors.** Describe what actually happens and why, in concrete terms.
 - **Write like a person's own notes, not a filled-in form.** Connected paragraphs; bullets only for things a person would naturally list.
+- **Humanize before saving.** Run the `humanizer` skill on every note you write or edit, including `Home.md`, `Skills.md`, and `Practice.md`. It must keep every fact, number, file path, and link, and leave code blocks, frontmatter, and wikilinks unchanged.
 - **Bold, never italics.** Use `**bold**` for emphasis and for a technical term the first time it's named. Never use `*italics*` or `_italics_` anywhere in a note.
 - **Link generously.** Every mention of another term is a `[[wikilink]]`, so the vault reads as a connected map of the system.
 
