@@ -23,7 +23,7 @@ git clone https://github.com/kidskoding/dotagents ~/dotagents
 
 | Step | Script | Installs |
 |------|--------|----------|
-| `claude` | [install/claude.sh](./install/claude.sh) | [claude/settings.json](./claude/settings.json), statusline, [claude/rules](./claude/rules) |
+| `claude` | [install/claude.sh](./install/claude.sh) | [claude/settings.json](./claude/settings.json), statusline, [claude/rules](./claude/rules), [claude/workflows](./claude/workflows) |
 | `plugins` | [install/plugins.sh](./install/plugins.sh) | Claude Code plugins, including the [Catppuccin theme](https://github.com/hlaclau/claude-code) (macchiato); other agents get their skills |
 | `skills` | [install/skills.sh](./install/skills.sh) | Third-party skills and this repo's [skills](./skills), for every agent |
 | `spartan` | [install/spartan.sh](./install/spartan.sh) | [Spartan AI toolkit](https://github.com/c0x12c/ai-toolkit) |

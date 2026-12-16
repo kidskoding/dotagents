@@ -8,3 +8,6 @@ mkdir -p "$CLAUDE/themes" "$CLAUDE/rules/dotagents"
 curl -fsSL -o "$CLAUDE/themes/catppuccin-macchiato.json" \
   https://raw.githubusercontent.com/vishwajitsarnobat/catppuccin-claude-code/8914c42ca99aa51f191354f9950761e851096f63/themes/catppuccin-macchiato.json
 ln -sfn "$REPO"/claude/rules/*.md "$CLAUDE/rules/dotagents/"
+
+mkdir -p "$CLAUDE/workflows"
+ln -sfn "$REPO"/claude/workflows/*.js "$CLAUDE/workflows/"

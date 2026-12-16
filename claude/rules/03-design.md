@@ -23,4 +23,6 @@ Any website, page, screen or component I ask for has to look like a strong desig
 5. **Seen, not assumed.** Render it and look at it at desktop (1440) and phone (390) width before calling it done. Check contrast, focus states, 44px touch targets and reduced motion.
 6. **Two independent passes.** The `impeccable` critique, then a `design-critic` review that has not seen your reasoning. Fix what they find and look again.
 
+**The `design-pass` workflow runs these checks as separate agents.** It lives in `~/.claude/workflows/design-pass.js`, kept in dotagents. When I ask for it, run `Workflow({name: "design-pass", args: {workdir: "<absolute path of a clean checkout>", tasks: ["<one UI change per item>"]}})`. The right skill designs each change, and another agent renders it at both widths. Then `impeccable` and `design-critic` review the screenshots without seeing each other or the designer. Blocking findings get fixed and the change is rendered and reviewed again, up to 3 rounds, and the project's checks run last. Point `workdir` at a clean worktree off the main branch, never a folder holding someone else's unsaved work. For UI work bigger than a one-line tweak, offer it in one line if I haven't asked for it.
+
 If a result still looks like a template after all that, say so plainly and propose a stronger direction. Never present it as finished.
