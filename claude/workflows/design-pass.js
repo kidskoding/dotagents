@@ -74,7 +74,7 @@ Change: ${task}
 Pages: ${design.pages.join(', ')}
 States to show: ${design.states.join(', ')}
 
-Start the project's local site the way its CLAUDE.md says (reuse one already running on the usual port). Use a headless browser (Playwright or Chromium) to screenshot every page in every listed state at 1440x900 and 390x844, full page. Save PNGs in ${dir}/round-${round}/ with names like <page>-<state>-<width>.png. Open each image after saving and report anything that did not load or render. Do not change any project files.`,
+Start the project's local site from ${workdir} the way its CLAUDE.md says, installing and building what it needs first. Only reuse a running server if you confirm it serves ${workdir}; if the usual port is taken by another checkout, serve on a free port instead. Leave the server running for the next round. Use a headless browser (Playwright or Chromium) to screenshot every page in every listed state at 1440x900 and 390x844, full page. Save PNGs in ${dir}/round-${round}/ with names like <page>-<state>-<width>.png. Open each image after saving and report anything that did not load or render. Do not change any project files.`,
     { label: `render:${i + 1}:r${round}`, phase: 'Render', schema: RENDER }
   )
 
