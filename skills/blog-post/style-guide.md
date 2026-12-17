@@ -198,6 +198,8 @@ The user's voice is connected and conversational. Sentences flow into each other
 Rules:
 - Merge a run of two or more fragments into one sentence with a connector, a colon, or a list.
 - Contrast belongs in one sentence ("isn't X, but rather Y"), not split across two.
+- Flow runs between sentences and paragraphs too: open each paragraph from where the last one left off ("Once he had the hang of it, he kept adding more", "More agents meant bigger bills"), so the post reads as one story and never as a list of facts.
+- Don't stack quote fragments. A sentence built from three short quotes reads like a clip log ("He asked for "X", told it to "Y", and asked "Z?""). Tell the moment in plain words and keep one or two quotes per paragraph, the lines worth hearing in the person's own voice; paraphrase the rest and link the source.
 - Staccato is allowed only as a deliberate beat: the opening hook (three short lines that set up a question) and the closing lines. Everywhere else, flow.
 - Keep the user's own phrasing when smoothing; connect around it rather than rewriting it.
 
@@ -277,6 +279,7 @@ A quick way to find gaps: list each section's bold lines longer than about 20 ch
 Tutorial-style posts (a tool switch, a setup walkthrough, "from X to Y") should read like regular English prose, not a video script or a reference card. Being inspired by fast technical creators (Vimjoyer, No Boilerplate) means leading with demos and keeping density high; it does not mean adopting a punchy delivery.
 
 - **Headings are plain and descriptive** ("How Neovim understands your code"), not slogans or two-sentence claims ("Your editor doesn't understand Python. A server does.").
+- **Headings name the specific thing the section covers,** so a skimmer knows what is in it without reading: people, events, tools ("What Lauren and Thariq taught him", "The Roblox stream that started it"). Vague headings that only make sense after reading the section fail ("Why both make sense", "How it spread", "What they taught him").
 - **No tagline blockquote under every heading.** The first paragraph does that job.
 - **No repeated label scaffolds** like *Ships with:* / *Also worth a look:* / *Verdict:* in every section. Write comparisons as connected paragraphs: what ships, what the alternatives are, and which to pick and why.
 - **Introduce notation gradually.** Never open with a block of keybindings, commands, or syntax the reader can't read yet. Describe the outcome in prose first ("you rename a function across every file without touching the mouse"), then teach each key or command at the point where it's used, with its meaning. Don't use a key in an example before the section that explains it.
@@ -431,9 +434,24 @@ Example pair:
 - "The interesting engineering happens at the boundaries between systems."
 - "You haven't necessarily learned a technology just because you've used it before."
 
+## Dates
+
+Write month names in full in post prose: "December 11", never "Dec. 11" or "Dec 11". This holds in every paragraph, including stats lines; the reference list can keep whatever format each source uses.
+
 ## Introduce People
 
 Assume the reader doesn't know who anyone is. On first mention of a person, creator, team or company the post depends on, give one to three sentences: who they are, what they're known for, and why that matters to the story (Jynxzi: "became one of the biggest streamers on Twitch playing Rainbow Six Siege on an Xbox controller"). Do this inline where each person first appears, not in a separate section (No cast section by default, above).
+
+Verify every introduction against a dated source before writing it, and search again before publishing: titles in AI and tech change within months, and a role remembered from earlier research goes stale. In the xQc post, Tibo Sottiaux was written up as "the lead of Codex" when he had become OpenAI's head of product, and Thariq Shihipar's move from Anthropic to OpenAI had happened weeks earlier. Give the current role first, then the past role that explains why the person matters here ("spent more than a year building Claude Code at Anthropic before joining OpenAI"), plus one credential tied to the story (a game-creation startup for a post about making games). Never write "widely described as": find the title and name it.
+
+Publications and data sources count too: the first time the post cites an outlet a general reader may not know, add a few words on what it is ("the tech news site Gizmodo", "Net Influencer, a news site about the creator business", "the stream analytics company Streams Charts"). Household names like The New York Times need nothing.
+
+Weave each introduction into the sentence that moves the story, so the reader learns who someone is without the story stopping. Put the role in a short clause right after the name, then let the same sentence carry on with what the person did:
+
+- "**ThePrimeagen**, a former Netflix engineer and one of the best-known programming streamers, told xQc, "Don't listen to anybody and just keep rage prompting.""
+- "OpenAI came in through **Thibault "Tibo" Sottiaux**, the company's head of product, who runs ChatGPT, Codex and the API and used to lead Codex."
+
+When the background takes more than a clause, give it one follow-on sentence that explains why this person matters to the story, then return to the action: "Thariq spent more than a year building Claude Code at Anthropic before joining OpenAI in late November, so he knows both of the tools xQc had been yelling at." Never open with a standalone bio ("Thariq Shihipar is an engineer who…"), never stage it ("She knows agents well:"), and never repeat the company name inside the role ("OpenAI came in through …, OpenAI's head of product"); write "the company's".
 
 Keep introductions LinkedIn-safe and relevant: skip bans, gambling, lawsuits or drama unless the post is about them, and don't pad with follower counts that aren't part of the point.
 
