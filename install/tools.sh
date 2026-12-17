@@ -20,3 +20,8 @@ if command -v uv >/dev/null && [ ! -e "$HOME/.local/bin/agent-reach" ]; then
   uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
   "$HOME/.local/bin/agent-reach" setup >/dev/null
 fi
+
+# codex left out: its databricks plugin install fails, and it reads the skills from ~/.agents/skills
+if command -v databricks >/dev/null; then
+  databricks aitools install --scope global --agents copilot,cursor,opencode,antigravity --output json </dev/null >/dev/null
+fi
