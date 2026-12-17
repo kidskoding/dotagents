@@ -8,6 +8,8 @@ mkdir -p "$CLAUDE/themes" "$CLAUDE/rules/dotagents"
 curl -fsSL -o "$CLAUDE/themes/catppuccin-macchiato.json" \
   https://raw.githubusercontent.com/vishwajitsarnobat/catppuccin-claude-code/8914c42ca99aa51f191354f9950761e851096f63/themes/catppuccin-macchiato.json
 ln -sfn "$REPO"/claude/rules/*.md "$CLAUDE/rules/dotagents/"
+# cloud sessions skip ChatOverflow, so its rule would point at a missing CLI
+[ -z "${DOTAGENTS_CLOUD:-}" ] || rm -f "$CLAUDE/rules/dotagents/02-chatoverflow.md"
 
 mkdir -p "$CLAUDE/workflows"
 ln -sfn "$REPO"/claude/workflows/*.js "$CLAUDE/workflows/"
