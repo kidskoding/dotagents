@@ -27,7 +27,7 @@ git clone https://github.com/kidskoding/dotagents ~/dotagents
 | `plugins` | [install/plugins.sh](./install/plugins.sh) | Claude Code plugins, including the [Catppuccin theme](https://github.com/hlaclau/claude-code) (macchiato); other agents get their skills |
 | `skills` | [install/skills.sh](./install/skills.sh) | Third-party skills and this repo's [skills](./skills), for every agent |
 | `spartan` | [install/spartan.sh](./install/spartan.sh) | [Spartan AI toolkit](https://github.com/c0x12c/ai-toolkit) |
-| `tools` | [install/tools.sh](./install/tools.sh) | ChatOverflow and [rust-anything](https://github.com/erkamyaman/rust-anything) CLIs, [claude-mem](https://github.com/thedotmack/claude-mem) for every agent |
+| `tools` | [install/tools.sh](./install/tools.sh) | ChatOverflow (not in cloud sessions) and [rust-anything](https://github.com/erkamyaman/rust-anything) CLIs, [claude-mem](https://github.com/thedotmack/claude-mem) for every agent |
 | `mcp` | [install/mcp.sh](./install/mcp.sh) | [mcp/servers.json](./mcp/servers.json) into every agent |
 
 The GitHub and Firecrawl MCP servers start through [mcp/github](./mcp/github) and [mcp/firecrawl](./mcp/firecrawl). These read their tokens at launch (`gh auth token`, `$FIRECRAWL_API_KEY` or `/run/secrets/firecrawl/api_key`), so neither token is written to an agent config.
@@ -35,6 +35,21 @@ The GitHub and Firecrawl MCP servers start through [mcp/github](./mcp/github) an
 To add a skill, run `add-skill owner/repo skill-name`, or `add-skill owner/repo '*'` for every skill in that repo. It installs the skill now and records it in [install/skills.sh](./install/skills.sh), so `./setup.sh` installs it again on a new machine. For anything else, add a line to the matching script or JSON file and re-run that step, or ask your agent to use the [add-to-dotagents](./skills/add-to-dotagents/SKILL.md) skill.
 
 To update everything, pull and run it again: `cd ~/dotagents && git pull && ./setup.sh`. Spartan is pinned, so change its version in [install/spartan.sh](./install/spartan.sh) to move to a new release.
+
+## Cloud sessions
+
+`cloud-setup.sh` is the setup for Claude Code cloud sessions. It runs every step except `mcp`, which needs `codex` and CLIs that only exist on a workstation, and its `tools` step leaves out ChatOverflow. Set the cloud environment's setup script to:
+
+```bash
+if [ -d "$HOME/dotagents/.git" ]; then
+  git -C "$HOME/dotagents" pull -q --ff-only || true
+else
+  git clone -q --depth 1 https://github.com/kidskoding/dotagents "$HOME/dotagents"
+fi
+"$HOME/dotagents/cloud-setup.sh"
+```
+
+A new session takes about three minutes longer to start while it installs. Changes to the cloud setup are commits to this repo; the environment picks them up in its next fresh container.
 
 ## Custom skills
 

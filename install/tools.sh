@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/lib.sh"
 
-bun add -g chatoverflow@latest rust-anything@latest
-[ -e "$HOME/.config/chatoverflow/config.json" ] || chatoverflow install
+bun add -g rust-anything@latest
+# chatoverflow install asks questions, and its notes are not wanted from cloud sessions
+if [ -z "${DOTAGENTS_CLOUD:-}" ]; then
+  bun add -g chatoverflow@latest
+  [ -e "$HOME/.config/chatoverflow/config.json" ] || chatoverflow install
+fi
 
 # --ide takes one agent per call; claude-mem updates itself after the first install
 [ -e "$HOME/.local/bin/claude-mem" ] || for ide in claude-code opencode codex-cli cursor copilot-cli antigravity hermes pi; do
