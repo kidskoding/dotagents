@@ -3,10 +3,21 @@ source "$(dirname "$0")/lib.sh"
 
 servers=$(sed "s#\$REPO#$REPO#g" "$REPO/mcp/servers.json")
 
+if [ -n "${DOTAGENTS_CLOUD:-}" ]; then
+  # cloud containers hold no GitHub or Firecrawl token and no desktop Chrome for the extension
+  servers=$(jq 'del(.github, .firecrawl)
+    | .playwright.args = ["@playwright/mcp@latest", "--headless", "--no-sandbox", "--executable-path", "/opt/pw-browsers/chromium"]' <<<"$servers")
+  for name in $(jq -r 'to_entries[] | select(.value.command) | .key' <<<"$servers"); do
+    command -v "$(jq -r --arg n "$name" '.[$n].command' <<<"$servers")" >/dev/null ||
+      servers=$(jq --arg n "$name" 'del(.[$n])' <<<"$servers")
+  done
+fi
+
 for name in $(jq -r 'keys[]' <<<"$servers"); do
   json=$(jq -c --arg n "$name" '.[$n]' <<<"$servers")
   claude mcp remove -s user "$name" >/dev/null 2>&1 || true
   claude mcp add-json -s user "$name" "$json"
+  command -v codex >/dev/null || continue
   codex mcp remove "$name" >/dev/null 2>&1 || true
   if url=$(jq -er .url <<<"$json"); then
     timeout 10 codex mcp add "$name" --url "$url" </dev/null || true

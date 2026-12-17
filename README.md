@@ -38,7 +38,7 @@ To update everything, pull and run it again: `cd ~/dotagents && git pull && ./se
 
 ## Cloud sessions
 
-`cloud-setup.sh` is the setup for Claude Code cloud sessions. It runs every step except `mcp`, which needs `codex` and CLIs that only exist on a workstation, and its `tools` step leaves out ChatOverflow. Set the cloud environment's setup script to:
+`cloud-setup.sh` is the setup for Claude Code cloud sessions. It runs every step, with three differences. The `tools` step leaves out ChatOverflow. The `mcp` step leaves out the GitHub and Firecrawl servers, since a cloud container holds neither token, and any server whose command is not installed there, such as the `*craft-cli` tools and terraform-mcp-server. Playwright runs headless with the container's own Chromium instead of the Chrome extension. The Composio and Context7 servers only connect if the environment's network allows connect.composio.dev and context7.com. Set the cloud environment's setup script to:
 
 ```bash
 if [ -d "$HOME/dotagents/.git" ]; then
