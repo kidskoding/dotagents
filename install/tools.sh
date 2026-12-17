@@ -14,3 +14,9 @@ fi
 done
 # shortcut: hooks call claude-mem from PATH but ~/.local/bin is not on it here; drop once it is
 ln -sfn "$HOME/.local/bin/claude-mem" "$HOME/.bun/bin/claude-mem"
+
+# never from PyPI: that agent-reach is a different package
+[ -e "$HOME/.local/bin/agent-reach" ] || {
+  uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+  "$HOME/.local/bin/agent-reach" setup >/dev/null
+}
