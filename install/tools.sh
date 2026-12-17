@@ -16,7 +16,7 @@ done
 ln -sfn "$HOME/.local/bin/claude-mem" "$HOME/.bun/bin/claude-mem"
 
 # never from PyPI: that agent-reach is a different package
-[ -e "$HOME/.local/bin/agent-reach" ] || {
+if command -v uv >/dev/null && [ ! -e "$HOME/.local/bin/agent-reach" ]; then
   uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
   "$HOME/.local/bin/agent-reach" setup >/dev/null
-}
+fi
