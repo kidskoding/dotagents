@@ -21,7 +21,7 @@ if command -v uv >/dev/null && [ ! -e "$HOME/.local/bin/agent-reach" ]; then
   "$HOME/.local/bin/agent-reach" setup >/dev/null
 fi
 
-# codex left out: its databricks plugin install fails, and it reads the skills from ~/.agents/skills
+# copilot only: the other agents already get these skills from ~/.agents/skills
 if command -v databricks >/dev/null; then
-  databricks aitools install --scope global --agents copilot,cursor,opencode,antigravity --output json </dev/null >/dev/null
+  databricks aitools install --scope global --agents copilot --output json </dev/null >/dev/null
 fi
