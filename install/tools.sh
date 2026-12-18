@@ -10,7 +10,9 @@ fi
 
 # --ide takes one agent per call; claude-mem updates itself after the first install
 [ -e "$HOME/.local/bin/claude-mem" ] || for ide in claude-code opencode codex-cli cursor copilot-cli antigravity hermes pi; do
-  bunx claude-mem@latest install --ide "$ide" --provider claude --model haiku --disable-auto-memory </dev/null
+  # an agent that is not installed (e.g. Codex in cloud) fails its integration; keep going for the rest
+  bunx claude-mem@latest install --ide "$ide" --provider claude --model haiku --disable-auto-memory </dev/null ||
+    echo "claude-mem: skipped $ide integration" >&2
 done
 # shortcut: hooks call claude-mem from PATH but ~/.local/bin is not on it here; drop once it is
 ln -sfn "$HOME/.local/bin/claude-mem" "$HOME/.bun/bin/claude-mem"
