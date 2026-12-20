@@ -19,6 +19,7 @@ skills emilkowalski/skills apple-design
 skills lemomo-ai/lemo-opuscar lemo-opuscar
 skills ZeroPointRepo/youtube-skills youtube-full
 skills erkamyaman/rust-anything rust-anything
+skills remotion-dev/skills '*'
 
 skills Nutlope/hallmark hallmark
 skills "$REPO" '*'
