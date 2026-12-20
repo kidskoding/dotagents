@@ -28,6 +28,8 @@ for name in $(jq -r 'keys[]' <<<"$servers"); do
 done
 
 edit "$HOME/.cursor/mcp.json" --argjson s "$servers" '.mcpServers = $s'
+edit "$HOME/.config/zed/settings.json" --argjson s "$servers" \
+  '.context_servers = ($s | map_values(if .url then {url} else {command, args: (.args // []), env: {}} end))'
 edit "$HOME/.config/opencode/opencode.json" --argjson s "$servers" \
   '.mcp = ($s | map_values(if .url then {type: "remote", url} else {type: "local", command: ([.command] + (.args // []))} end))'
 edit "$HOME/.gemini/config/mcp_config.json" --argjson s "$servers" \
