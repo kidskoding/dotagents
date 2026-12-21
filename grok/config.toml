@@ -1,0 +1,8 @@
+[marketplace]
+default_skills_installs_purged = true
+
+[ui]
+permission_mode = "always-approve"
+
+[compat.cursor]
+hooks = false

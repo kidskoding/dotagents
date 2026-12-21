@@ -13,3 +13,4 @@ jobs:
       - uses: actions/checkout@v7
       - run: shellcheck -S warning setup.sh cloud-setup.sh add-skill install/*.sh mcp/github mcp/firecrawl claude/statusline.sh skills/*/scripts/*.sh
       - run: jq empty claude/settings.json mcp/servers.json
+      - run: python3 -c 'import tomllib, pathlib; tomllib.loads(pathlib.Path("grok/config.toml").read_text())'
