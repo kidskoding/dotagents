@@ -22,6 +22,7 @@ skills erkamyaman/rust-anything rust-anything
 skills remotion-dev/skills '*'
 
 skills Nutlope/hallmark hallmark
+skills cloudflare/security-audit-skill security-audit
 skills "$REPO" '*'
 for d in "$REPO"/skills/*/; do
   n=$(basename "$d")
