@@ -7,7 +7,11 @@ MODEL=$(printf '%s' "$INPUT" | jq -r '.model.display_name // empty' 2>/dev/null)
 BADGES=()
 
 # --- Caveman badge ---
-if [ -f "$HOME/.claude/.caveman-active" ]; then
+# .caveman-active is shared by every session, so another session can clear it; prefer this session's own mode.
+SESSION=$(printf '%s' "$INPUT" | jq -r '.session_id // empty' 2>/dev/null)
+CAVEMAN="$HOME/.claude/.caveman-sessions/${SESSION##*/}.mode"
+[ -f "$CAVEMAN" ] || CAVEMAN="$HOME/.claude/.caveman-active"
+if [ -f "$CAVEMAN" ] && [ "$(cat "$CAVEMAN")" != off ]; then
   BADGES+=("$(printf '\033[38;5;172mcaveman\033[0m')")
 fi
 
