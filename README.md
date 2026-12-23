@@ -35,7 +35,7 @@ The GitHub and Firecrawl MCP servers start through [mcp/github](./mcp/github) an
 
 To add a skill, run `add-skill owner/repo skill-name`, or `add-skill owner/repo '*'` for every skill in that repo. It installs the skill now and records it in [install/skills.sh](./install/skills.sh), so `./setup.sh` installs it again on a new machine. For anything else, add a line to the matching script or JSON file and re-run that step, or ask your agent to use the [add-to-dotagents](./skills/add-to-dotagents/SKILL.md) skill.
 
-To make Claude check its work in a project, add a `.claude/verify.sh` there with the quick checks to run, such as `bun run typecheck && bun test`. When files changed, [verify-stop.sh](./claude/hooks/verify-stop.sh) runs it before Claude stops and sends Claude back once if it fails. It has 280 seconds and runs without a permission prompt, so read the file in a repo you did not write. Projects without the file are not affected.
+To make Claude check its work in a project, add a `.claude/verify.sh` there with the quick checks to run, such as `bun run typecheck && bun test`. When files changed, [verify-stop.sh](./claude/hooks/verify-stop.sh) runs it before Claude stops and sends Claude back once if it fails. It has 280 seconds and runs without a permission prompt, so read the file in a repo you did not write. Projects without the file are not affected. [A global rule](./claude/rules/05-verify-script.md) tells Claude to create the file in your own repos the first time it changes code there.
 
 To update everything, pull and run it again: `cd ~/dotagents && git pull && ./setup.sh`. Spartan is pinned, so change its version in [install/spartan.sh](./install/spartan.sh) to move to a new release.
 
