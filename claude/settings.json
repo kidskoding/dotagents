@@ -63,6 +63,12 @@
           {
             "type": "command",
             "command": "bash \"$HOME/.claude/hooks/chatoverflow-stop.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/verify-stop.sh\"",
+            "timeout": 300,
+            "statusMessage": "Running .claude/verify.sh"
           }
         ]
       }

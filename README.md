@@ -23,7 +23,7 @@ git clone https://github.com/kidskoding/dotagents ~/dotagents
 
 | Step | Script | Installs |
 |------|--------|----------|
-| `claude` | [install/claude.sh](./install/claude.sh) | [claude/settings.json](./claude/settings.json), statusline, [claude/rules](./claude/rules), [claude/workflows](./claude/workflows) |
+| `claude` | [install/claude.sh](./install/claude.sh) | [claude/settings.json](./claude/settings.json), statusline, [claude/rules](./claude/rules), [claude/workflows](./claude/workflows), [claude/hooks](./claude/hooks) |
 | `grok` | [install/grok.sh](./install/grok.sh) | [grok/config.toml](./grok/config.toml): always-approve, and Grok does not load leftover Cursor agent hooks |
 | `plugins` | [install/plugins.sh](./install/plugins.sh) | Claude Code plugins, including the [Catppuccin theme](https://github.com/hlaclau/claude-code) (macchiato); other agents get their skills |
 | `skills` | [install/skills.sh](./install/skills.sh) | Third-party skills and this repo's [skills](./skills), for every agent |
@@ -34,6 +34,8 @@ git clone https://github.com/kidskoding/dotagents ~/dotagents
 The GitHub and Firecrawl MCP servers start through [mcp/github](./mcp/github) and [mcp/firecrawl](./mcp/firecrawl). These read their tokens at launch (`gh auth token`, `$FIRECRAWL_API_KEY` or `/run/secrets/firecrawl/api_key`), so neither token is written to an agent config.
 
 To add a skill, run `add-skill owner/repo skill-name`, or `add-skill owner/repo '*'` for every skill in that repo. It installs the skill now and records it in [install/skills.sh](./install/skills.sh), so `./setup.sh` installs it again on a new machine. For anything else, add a line to the matching script or JSON file and re-run that step, or ask your agent to use the [add-to-dotagents](./skills/add-to-dotagents/SKILL.md) skill.
+
+To make Claude check its work in a project, add a `.claude/verify.sh` there with the quick checks to run, such as `bun run typecheck && bun test`. When files changed, [verify-stop.sh](./claude/hooks/verify-stop.sh) runs it before Claude stops and sends Claude back once if it fails. It has 280 seconds and runs without a permission prompt, so read the file in a repo you did not write. Projects without the file are not affected.
 
 To update everything, pull and run it again: `cd ~/dotagents && git pull && ./setup.sh`. Spartan is pinned, so change its version in [install/spartan.sh](./install/spartan.sh) to move to a new release.
 

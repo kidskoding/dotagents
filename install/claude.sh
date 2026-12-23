@@ -13,3 +13,6 @@ ln -sfn "$REPO"/claude/rules/*.md "$CLAUDE/rules/dotagents/"
 
 mkdir -p "$CLAUDE/workflows"
 ln -sfn "$REPO"/claude/workflows/*.js "$CLAUDE/workflows/"
+
+mkdir -p "$CLAUDE/hooks"
+ln -sfn "$REPO/claude/hooks/verify-stop.sh" "$CLAUDE/hooks/"
