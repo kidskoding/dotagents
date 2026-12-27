@@ -23,5 +23,6 @@ plugin aws/agent-toolkit-for-aws aws-core@agent-toolkit-for-aws https://github.c
 plugin ayghri/i-have-adhd i-have-adhd@i-have-adhd https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd
 plugin zed-industries/delta-claude delta@zed-industries
 plugin purposewalks9/claude-code-discord-presence discord-presence@discord-presence
+plugin samyin999/busy-clawd busy-clawd@busy-clawd
 
 ln -sfn "$CLAUDE/plugins/marketplaces/open-steps/docs/routing-block.md" "$CLAUDE/rules/dotagents/90-open-steps.md"
