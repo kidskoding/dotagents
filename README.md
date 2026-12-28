@@ -69,7 +69,7 @@ A new session takes about three minutes longer to start while it installs. Chang
 |-------|--------------|
 | [commit](./skills/commit/SKILL.md) | One Conventional Commit |
 | [modular-commits](./skills/modular-commits/SKILL.md) | Split a messy tree into one commit per feature |
-| [merge-worktree](./skills/merge-worktree/SKILL.md) | Merge an Orca worktree into the default branch without a PR |
+| [merge-orca-worktree](./skills/merge-orca-worktree/SKILL.md) | Merge an Orca worktree into the default branch without a PR |
 | [creating-pull-requests](./skills/creating-pull-requests/SKILL.md) | Open a PR with a filled-in description |
 | [pr-create](./skills/pr-create/SKILL.md) | Open a PR from the current branch, stacked branches too |
 | [pr-review](./skills/pr-review/SKILL.md) | Review a pull request |

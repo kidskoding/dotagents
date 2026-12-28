@@ -1,5 +1,5 @@
 ---
-name: merge-worktree
+name: merge-orca-worktree
 description: "Merge an Orca worktree's branch straight into the default branch and push, without a PR. Use when the user says \"merge\", \"merge it\" or \"ship it to main\" while working in ~/orca/workspaces/<project>/<name>."
 allowed_tools:
   - Bash
