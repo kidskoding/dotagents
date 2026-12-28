@@ -39,6 +39,15 @@ To make Claude check its work in a project, add a `.claude/verify.sh` there with
 
 To update everything, pull and run it again: `cd ~/dotagents && git pull && ./setup.sh`. Spartan is pinned, so change its version in [install/spartan.sh](./install/spartan.sh) to move to a new release.
 
+## Orca settings
+
+[orca/settings.json](./orca/settings.json) holds my [Orca](https://github.com/stablyai/orca) preferences: themes, fonts, terminal, sidebar, notifications and agent defaults. Orca keeps its settings in a database next to login data, so this file is a copy, not a symlink.
+
+- After changing a setting in Orca, run `~/dotagents/install/orca.sh save` and commit the file. Only settings already listed in the file are saved, so add a new one by name first.
+- On a new machine, open Orca once, quit it, then run `~/dotagents/setup.sh orca`. This step is not part of a plain `./setup.sh`, because it replaces the current values. It keeps a copy of the previous database.
+
+Accounts, projects and chat history are not included.
+
 ## Cloud sessions
 
 `cloud-setup.sh` is the setup for Claude Code cloud sessions. It runs every step, with three differences. The `tools` step leaves out ChatOverflow, and the `claude` step leaves out its rule. The `mcp` step leaves out the GitHub and Firecrawl servers, since a cloud container holds neither token, and any server whose command is not installed there, such as the `*craft-cli` tools and terraform-mcp-server. Playwright runs headless with the container's own Chromium instead of the Chrome extension. The Composio and Context7 servers only connect if the environment's network allows connect.composio.dev and context7.com. Set the cloud environment's setup script to:

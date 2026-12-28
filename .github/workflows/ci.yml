@@ -14,5 +14,6 @@ jobs:
       - run: shellcheck -S warning setup.sh cloud-setup.sh add-skill install/*.sh mcp/github mcp/firecrawl claude/statusline.sh claude/statusline.test.sh claude/hooks/*.sh skills/*/scripts/*.sh
       - run: bash claude/hooks/verify-stop.test.sh
       - run: bash claude/statusline.test.sh
-      - run: jq empty claude/settings.json mcp/servers.json
+      - run: bash install/orca.test.sh
+      - run: jq empty claude/settings.json mcp/servers.json orca/settings.json
       - run: python3 -c 'import tomllib, pathlib; tomllib.loads(pathlib.Path("grok/config.toml").read_text())'
