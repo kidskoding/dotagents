@@ -24,6 +24,7 @@ git clone https://github.com/kidskoding/dotagents ~/dotagents
 | Step | Script | Installs |
 |------|--------|----------|
 | `claude` | [install/claude.sh](./install/claude.sh) | [claude/settings.json](./claude/settings.json), statusline, [claude/rules](./claude/rules), [claude/workflows](./claude/workflows), [claude/hooks](./claude/hooks) |
+| `rules` | [install/rules.sh](./install/rules.sh) | [rules](./rules) shared by Claude Code, Grok, Codex, OpenCode and Antigravity |
 | `grok` | [install/grok.sh](./install/grok.sh) | [grok/config.toml](./grok/config.toml): always-approve, and Grok does not load leftover Cursor agent hooks |
 | `plugins` | [install/plugins.sh](./install/plugins.sh) | Claude Code plugins, including the [Catppuccin theme](https://github.com/hlaclau/claude-code) (macchiato); other agents get their skills |
 | `skills` | [install/skills.sh](./install/skills.sh) | Third-party skills and this repo's [skills](./skills), for every agent |

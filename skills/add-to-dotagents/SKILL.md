@@ -32,6 +32,7 @@ compatibility: Requires ~/dotagents, bun, jq and git
 | MCP server | Entry in `mcp/servers.json`. A token goes through a launcher in `mcp/` (see `mcp/github`), never inline | `mcp` |
 | Claude Code setting or env var | `claude/settings.json`, merged into `~/.claude/settings.json` | `claude` |
 | Global rule for Claude | `claude/rules/NN-name.md` | `claude` |
+| Global rule for all agents | `rules/name.md` | `rules` |
 | CLI from npm | `bun add -g <pkg>@latest` in `install/tools.sh` | `tools` |
 | Installer that wires several agents | `install/tools.sh`: every choice as a flag, `</dev/null`, guarded by a file it creates | `tools` |
 | A skill written for this repo | `skills/<name>/SKILL.md` and a row in the README's "Custom skills" table | `skills` |
